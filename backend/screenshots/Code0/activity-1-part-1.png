@@ -1,0 +1,98 @@
+Explore my TaskFlow repository and explain its folder structure, purpose, features, frontend, backend and MongoDB database. Do not modify any code.
+Thought
+I’m mapping the repository layout and tracing the frontend, API, and database wiring.
+
+
+Searched for files 3 times
+Thought
+
+Ran view · 14 calls
+Thought
+
+Ran view · 6 calls
+Thought
+Overview
+TaskFlow is a MERN-style task-management application with a React frontend and an Express/Mongoose backend using MongoDB.
+
+Technology stack
+
+Frontend: React 19, Vite 8
+Backend: Node.js, Express 5
+Database: MongoDB through Mongoose 9
+Styling: Plain CSS
+Folder structure
+textTaskFlow/
+├── backend/
+│   ├── models/          # Mongoose schemas
+│   ├── routes/          # Express API route handlers
+│   ├── .env             # MongoDB URI and server port
+│   ├── server.js        # Application entry point
+│   └── package.json
+├── frontend/
+│   ├── public/          # Static public assets
+│   ├── src/
+│   │   ├── assets/      # Imported images and logos
+│   │   ├── App.jsx      # Main task application
+│   │   ├── App.css      # TaskFlow component styles
+│   │   ├── index.css    # Global template styles
+│   │   └── main.jsx     # React entry point
+│   ├── index.html
+│   └── package.json
+└── package-lock.json    # Currently contains no package definitions
+The node_modules directories contain installed dependencies and are not application source code.
+
+Frontend
+The React application is initialized in frontend/src/main.jsx and rendered into #root.
+
+frontend/src/App.jsx provides the complete TaskFlow interface:
+
+Dashboard counters for total, pending, in-progress, and completed tasks
+Add-task form
+Edit and cancel-edit functionality
+Delete confirmation
+Text search across titles and descriptions
+Status filtering
+Loading, empty, and API error states
+Responsive desktop and mobile layouts
+Due dates formatted for Indian locale
+Priority badges for Low, Medium, and High
+The frontend calls http://localhost:5000/api/tasks directly. It uses browser fetch, React state, and effects rather than a separate API or state-management library.
+
+Backend
+backend/server.js:
+
+Loads environment variables
+Enables JSON request parsing
+Enables CORS
+Mounts task routes under /api/tasks
+Connects to MongoDB before starting the server
+Starts on PORT=5000 or defaults to port 5000
+The health endpoint is GET /, returning an API-running message.
+
+backend/routes/taskRoutes.js implements:
+
+Method	Route	Purpose
+GET	/api/tasks	Fetch tasks, newest first
+POST	/api/tasks	Create a task
+PUT	/api/tasks/:id	Update a task
+DELETE	/api/tasks/:id	Delete a task
+The route file also validates required titles and MongoDB ObjectIds and returns structured success/error responses.
+
+MongoDB database
+MongoDB is configured locally at:
+
+textmongodb://127.0.0.1:27017/taskflow
+The Mongoose Task model in backend/models/Task.js stores:
+
+title: required string
+description: optional string
+priority: Low, Medium, or High
+status: Pending, In Progress, or Completed
+dueDate: optional JavaScript Date
+createdAt and updatedAt: automatically maintained timestamps
+Mongoose will normally map the Task model to the MongoDB collection tasks.
+
+Current state
+The repository does not include authentication, multiple users, or server-side task search/pagination. The frontend contains a large active implementation, while the original Vite starter code remains as commented template code in App.jsx and App.css. No code was modified during this exploration.
+
+43s · 40k tokens · 23 tools

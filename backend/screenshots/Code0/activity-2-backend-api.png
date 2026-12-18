@@ -1,0 +1,129 @@
+Analyze my backend API routes and explain GET, POST, PUT and DELETE operations with examples. Do not modify any code.
+Thought
+Base URL
+All task routes use:
+
+texthttp://localhost:5000/api/tasks
+The backend must be running and MongoDB must be connected before these requests work.
+
+GET /api/tasks
+Returns every task, sorted with the newest task first.
+
+Example request
+
+textGET http://localhost:5000/api/tasks
+Successful response: 200 OK
+
+json[
+  {
+    "_id": "65c1234567890abcdef12345",
+    "title": "Prepare presentation",
+    "description": "Create slides for the meeting",
+    "priority": "High",
+    "status": "In Progress",
+    "dueDate": "2026-12-20T00:00:00.000Z",
+    "createdAt": "2026-12-18T17:30:00.000Z",
+    "updatedAt": "2026-12-18T17:30:00.000Z"
+  }
+]
+Database errors return 500 with the underlying error message.
+
+POST /api/tasks
+Creates a task.
+
+Example request
+
+textPOST http://localhost:5000/api/tasks
+Content-Type: application/json
+json{
+  "title": "Prepare presentation",
+  "description": "Create slides for the meeting",
+  "priority": "High",
+  "status": "In Progress",
+  "dueDate": "2026-12-20"
+}
+The backend trims the title, rejects an empty title, and converts the due date to a MongoDB Date. If fields are omitted, Mongoose defaults apply:
+
+description: ""
+priority: "Low"
+status: "Pending"
+dueDate: null
+Successful response: 201 Created
+
+json{
+  "success": true,
+  "message": "Task added successfully",
+  "task": {
+    "_id": "65c1234567890abcdef12345",
+    "title": "Prepare presentation",
+    "description": "Create slides for the meeting",
+    "priority": "High",
+    "status": "In Progress",
+    "dueDate": "2026-12-20T00:00:00.000Z",
+    "createdAt": "2026-12-18T17:30:00.000Z",
+    "updatedAt": "2026-12-18T17:30:00.000Z"
+  }
+}
+An empty or missing title returns 400.
+
+json{
+  "success": false,
+  "message": "Task title is required"
+}
+PUT /api/tasks/:id
+Updates an existing task.
+
+Example request
+
+textPUT http://localhost:5000/api/tasks/65c1234567890abcdef12345
+Content-Type: application/json
+json{
+  "status": "Completed",
+  "priority": "Medium"
+}
+Only supplied fields need to be included. The backend:
+
+Checks that :id is a valid MongoDB ObjectId
+Rejects an empty title if a title is supplied
+Applies Mongoose enum and required-field validation
+Returns the updated task
+Successful response: 200 OK
+
+json{
+  "success": true,
+  "message": "Task updated successfully",
+  "task": {
+    "_id": "65c1234567890abcdef12345",
+    "title": "Prepare presentation",
+    "priority": "Medium",
+    "status": "Completed"
+  }
+}
+Other responses include:
+
+400 for an invalid ObjectId or invalid title
+404 when no task has that ID
+400 for Mongoose validation or update errors
+DELETE /api/tasks/:id
+Deletes a task by ID.
+
+Example request
+
+textDELETE http://localhost:5000/api/tasks/65c1234567890abcdef12345
+Successful response: 200 OK
+
+json{
+  "success": true,
+  "message": "Task deleted successfully"
+}
+If the ID is invalid, the API returns 400; if the task is not found, it returns 404.
+
+Additional endpoint
+GET / returns the API health message:
+
+json{
+  "message": "TaskFlow API is running successfully!"
+}
+One implementation detail is that GET returns an array directly, while POST, PUT, and DELETE return structured objects containing a success flag and message.
+
+12s · 38k tokens
