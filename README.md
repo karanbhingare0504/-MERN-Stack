@@ -31,33 +31,35 @@ The application follows a client-server architecture.
 - Backend: Node.js and Express.js
 - Database: MongoDB
 
-The frontend communicates with the backend through REST APIs. The backend handles requests and stores or retrieves task data from MongoDB.
+The frontend communicates with the backend through REST APIs. The backend handles requests and stores or retrieves data from MongoDB.
 
 ## 5. Setup and Installation
 
-Clone the repository:
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/karanbhingare0504/-MERN-Stack.git
 ```
 
-Open the project folder:
+### Step 2: Open the Project Folder
 
 ```bash
 cd -MERN-Stack
 ```
 
-Install backend dependencies:
+### Step 3: Install Backend Dependencies
 
 ```bash
 cd backend
 npm install
 ```
 
-Install frontend dependencies:
+### Step 4: Install Frontend Dependencies
+
+Open a new terminal from the project folder and run:
 
 ```bash
-cd ../frontend
+cd frontend
 npm install
 ```
 
@@ -65,21 +67,29 @@ Configure the MongoDB connection using the required environment variables before
 
 ## 6. How to Run the Application
 
-Start the backend in the first terminal:
+### Start Backend
+
+Open the first terminal:
 
 ```bash
 cd backend
 npm run dev
 ```
 
-Start the frontend in a second terminal:
+The backend server runs on port 5000.
+
+### Start Frontend
+
+Open a second terminal:
 
 ```bash
 cd frontend
 npm run dev
 ```
 
-Open the frontend URL displayed in the terminal (usually http://localhost:5173).
+Open the frontend URL displayed in the terminal, usually:
+
+http://localhost:5173
 
 ## 7. Testing and Verification
 
@@ -126,9 +136,5 @@ Developed as part of the Software Developer Intern technical assignment.
 
 - The application currently does not include user authentication.
 - The application requires an active MongoDB connection.
-- The application is not deployed online.
-- The application currently does not include user authentication.
-- The application requires an active MongoDB connection to store and manage tasks.
-- The application is designed for basic task management and does not include advanced reporting features.
+- The application supports basic task management and does not include advanced reporting features.
 - The application is not yet deployed online.
-
