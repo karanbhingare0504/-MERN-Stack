@@ -75,7 +75,9 @@ npm run dev
 Configure the MongoDB connection using the required environment variables before starting the backend.
 
 ## 7. Screenshots and Demo
-Screenshots and demonstration links will be added here.
+The following screenshots demonstrate the TaskFlow application.
+
+Screenshots are available in the screenshots folder.
 
 ## 8. AI Development Experience – Code0
 
