@@ -98,3 +98,11 @@ https://github.com/karanbhingare0504/-MERN-Stack
 
 ## 10. Developer
 Developed as part of the Software Developer Intern technical assignment.
+
+## 11. Known Limitations
+
+- The application currently does not include user authentication.
+- The application requires an active MongoDB connection to store and manage tasks.
+- The application is designed for basic task management and does not include advanced reporting features.
+- The application is not yet deployed online.
+
